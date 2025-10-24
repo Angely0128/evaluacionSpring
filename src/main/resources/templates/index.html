@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Clínica Salud Viva</title>
+
+	<link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+
+<body>
+	<header>
+		<div class="logo">Clínica Salud Viva</div>
+		<nav>
+			<a th:href="@{/}">Inicio</a>
+			<a th:href="@{/usuario/acceso}">Acceder</a>
+
+
+	</header>
+
+	<section class="hero">
+		<div class="hero-content">
+			<h1>Bienvenido a la Clínica Salud Viva</h1>
+			<p>Tu bienestar es nuestra prioridad. Agenda tus citas fácilmente y recibe atención profesional.</p>
+			<a th:href="@{/usuario}" class="btn-primary">Sacar una cita</a>
+		</div>
+	</section>
+
+	<section class="features">
+		<div class="feature">
+			<img th:src="@{https://cdn-icons-png.flaticon.com/512/2966/2966327.png}" alt="Profesionales">
+			<h3>Profesionales Certificados</h3>
+			<p>Contamos con médicos especializados en diversas áreas para atenderte.</p>
+		</div>
+		<div class="feature">
+			<img th:src="@{https://cdn-icons-png.flaticon.com/512/2966/2966480.png}" alt="Atención personalizada">
+			<h3>Atención Personalizada</h3>
+			<p>Recibe el mejor trato humano y profesional en cada visita.</p>
+		</div>
+		<div class="feature">
+			<img th:src="@{https://cdn-icons-png.flaticon.com/512/2966/2966321.png}" alt="Reserva en línea">
+			<h3>Reserva en línea</h3>
+			<p>Gestiona tus citas médicas de forma rápida y segura.</p>
+		</div>
+	</section>
+
+	<footer>
+		<p>© 2025 Clínica Salud Viva — Todos los derechos reservados.</p>
+	</footer>
+</body>
+
+</html>

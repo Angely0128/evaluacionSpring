@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar Cita - Clínica Salud Viva</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">Clínica Salud Viva</div>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="usuario.html">Mi Cuenta</a>
+  </nav>
+</header>
+
+<section class="form-container">
+  <div class="form-box">
+    <h2>Agendar una Cita</h2>
+    <form>
+      <label>Selecciona un Servicio</label>
+      <select required>
+        <option value="">-- Selecciona --</option>
+        <option>Consulta General</option>
+        <option>Pediatría</option>
+        <option>Odontología</option>
+      </select>
+
+      <label>Profesional</label>
+      <select required>
+        <option value="">-- Selecciona --</option>
+        <option>Dr. Luis Fernández</option>
+        <option>Dra. Ana Torres</option>
+      </select>
+
+      <label>Fecha y Hora</label>
+      <input type="datetime-local" required>
+
+      <button type="submit" class="btn-primary">Confirmar Cita</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Clínica Salud Viva</p>
+</footer>
+</body>
+</html>

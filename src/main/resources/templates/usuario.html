@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Panel de Usuario - Clínica Salud Viva</title>
+	<link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+
+<body>
+	<header>
+		<div class="logo">Clínica Salud Viva</div>
+		<nav>
+			<a th:href="@{/index}">Inicio</a>
+			<a th:href="@{/citas}">Sacar Cita</a>
+			<a th:if="${usuarioLogeado != null}" th:href="@{/logout}">Cerrar sesión</a>
+		</nav>
+	</header>
+
+	
+	<section th:if="${usuarioLogeado == null}" class="form-container">
+
+		<div class="form-box" th:if="${modo == 'login'}">
+			<h2>Iniciar Sesión</h2>
+			<form th:action="@{/usuario/login}" method="post">
+				<label>Email</label>
+				<input type="email" name="email" placeholder="ejemplo@correo.com" required>
+
+				<label>Contraseña</label>
+				<input type="password" name="password" placeholder="********" required>
+
+				<button type="submit" class="btn-primary">Entrar</button>
+				<p>¿No tienes cuenta?
+					<a th:href="@{/usuario?modo=registro}">Regístrate</a>
+				</p>
+			</form>
+		</div>
+
+		<div class="form-box" th:if="${modo == 'registro'}">
+			<h2>Registrarse</h2>
+			<form th:action="@{/usuario/registrar}" method="post" th:object="${usuario}">
+				<label>Nombre</label>
+				<input type="text" th:field="*{nombre}" placeholder="Tu nombre completo" required>
+
+				<label>Email</label>
+				<input type="email" th:field="*{email}" placeholder="ejemplo@correo.com" required>
+
+				<label>Teléfono</label>
+				<input type="text" th:field="*{telefono}" placeholder="999-999-999" required>
+
+				<label>Contraseña</label>
+				<input type="password" th:field="*{password}" placeholder="********" required>
+
+				<button type="submit" class="btn-primary">Crear Cuenta</button>
+				<p>¿Ya tienes cuenta? <a th:href="@{/usuario?modo=login}">Inicia Sesión</a></p>
+			</form>
+		</div>
+	</section>
+
+	<section th:if="${usuarioLogeado != null}" class="cita-container">
+		<h2>Agendar Cita</h2>
+		<form th:action="@{/citas/agendar}" method="post" th:object="${cita}">
+			<label>Fecha</label>
+			<input type="date" th:field="*{fecha}" required>
+
+			<label>Hora</label>
+			<input type="time" th:field="*{hora}" required>
+
+			<label>Especialidad</label>
+			<select th:field="*{especialidad}">
+				<option value="Medicina General">Medicina General</option>
+				<option value="Pediatría">Pediatría</option>
+				<option value="Odontología">Odontología</option>
+			</select>
+
+			<button type="submit" class="btn-primary">Confirmar Cita</button>
+		</form>
+	</section>
+
+	<footer>
+		<p>© 2025 Clínica Salud Viva — Todos los derechos reservados.</p>
+	</footer>
+</body>
+
+</html>
