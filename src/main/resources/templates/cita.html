@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Usuario - Citas</title>
+  <link rel="stylesheet" href="/styles.css" th:href="@{/styles.css(v=${#dates.createNow().getTime()})}">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">Clínica Salud Total</div>
+    <nav>
+      <a th:href="@{/index}">Inicio</a>
+      <a th:href="@{/logout}">Cerrar Sesión</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>
+      Bienvenido, <span th:text="${usuario != null ? usuario.nombre : 'Usuario'}">Usuario</span>
+    </h1>
+    <!-- ================== FORMULARIO PARA AGENDAR CITA ================== -->
+    <section>
+      <h2>Agendar una nueva cita</h2>
+      <form th:action="@{/usuario/citas/agendar}" method="post" th:object="${nuevaCita}">
+
+        <label for="servicio">Servicio:</label>
+        <select id="servicio" name="servicio.id" required>
+          <option value="">Seleccione un servicio</option>
+          <option th:each="serv : ${servicios}" 
+                  th:value="${serv.id}" 
+                  th:text="${serv.nombre}"></option>
+        </select>
+
+        <label for="fecha">Fecha y hora:</label>
+        <input type="datetime-local" id="fecha" name="fechaHora" required>
+
+        <button type="submit">Confirmar Cita</button>
+      </form>
+    </section>
+
+    <hr>
+
+    <!-- ================== LISTADO DE CITAS DEL USUARIO ================== -->
+    <section>
+      <h2>Mis Citas</h2>
+
+      <div th:if="${#lists.isEmpty(citas)}">
+        <p>No tienes citas agendadas.</p>
+      </div>
+
+      <div th:each="cita : ${citas}" style="border:1px solid #ccc; padding:1em; margin-bottom:1em;">
+        <p><strong>Servicio:</strong> <span th:text="${cita.servicio.nombre}">Servicio</span></p>
+        <p><strong>Profesional:</strong> 
+          <span th:text="${cita.profesional != null && cita.profesional.usuario != null ? cita.profesional.usuario.nombre : 'Por asignar'}"></span>
+        </p>
+        <p><strong>Fecha:</strong> 
+          <span th:text="${#dates.format(cita.fechaHora, 'dd/MM/yyyy HH:mm')}"></span>
+        </p>
+
+        <div>
+          <form th:action="@{/usuario/citas/cancelar/{id}(id=${cita.id})}" method="get" style="display:inline;">
+            <button type="submit">Cancelar</button>
+          </form>
+
+          <form th:action="@{/usuario/citas/editar}" method="post" style="display:inline;">
+            <input type="hidden" name="id" th:value="${cita.id}">
+            <label>Nueva fecha:</label>
+            <input type="datetime-local" name="fechaHora">
+            <button type="submit">Reprogramar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Clínica Salud Total</p>
+  </footer>
+</body>
+</html>

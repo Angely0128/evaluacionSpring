@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.evaluacion.model.Cita;
+import com.example.evaluacion.model.Usuario;
 import com.example.evaluacion.repository.ICitaRepository;
 
 @Service
@@ -38,12 +39,12 @@ public class CitaServiceImplement implements ICitaService {
 
 	@Override
 	public List<Cita> findByUsuario(Integer usuarioId) {
-		return citaRepository.findByUsuarioId(usuarioId);
+		return citaRepository.findByUsuario_Id(usuarioId);
 	}
 
 	@Override
 	public List<Cita> findByProfesional(Integer profesionalId) {
-		return citaRepository.findByProfesionalId(profesionalId);
+		return citaRepository.findByProfesional_Id(profesionalId);
 	}
 
 	@Override
@@ -58,8 +59,18 @@ public class CitaServiceImplement implements ICitaService {
 
 	@Override
 	public List<Cita> findByFechahora(Date inicio, Date fin) {
-		// TODO Auto-generated method stub
-		return null;
+		return citaRepository.findByFechaHoraBetween(inicio, fin);
+	}
+
+	@Override
+	public List<Cita> listarPorProfesional(Integer idProfesional) {
+		return citaRepository.findByProfesional_Id(idProfesional);
+	}
+
+	@Override
+	public List<Cita> listarPorUsuario(Usuario u) {
+		if (u == null || u.getId() == null) return List.of();
+		return citaRepository.findByUsuario_Id(u.getId());
 	}
 
 }

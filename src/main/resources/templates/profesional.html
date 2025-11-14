@@ -1,40 +1,59 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Profesional - Clínica Salud Viva</title>
-  <link rel="stylesheet" href="styles.css">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Panel Profesional</title>
+	<link rel="stylesheet" th:href="@{/styles.css}">
 </head>
+
 <body>
-<header>
-  <div class="logo">Clínica Salud Viva</div>
-  <nav>
-    <a href="index.html">Inicio</a>
-    <a href="citas.html">Ver Citas</a>
-  </nav>
-</header>
+	<header class="navbar">
+		<div class="logo">Panel Profesional</div>
+		<nav>
+			<a th:href="@{/index}">Inicio</a>
+			<a th:href="@{/logout}">Cerrar Sesión</a>
+		</nav>
+	</header>
 
-<section class="panel">
-  <h2>Bienvenido, Dr. García</h2>
-  <div class="card-container">
-    <div class="card">
-      <h3>Próximas Citas</h3>
-      <ul>
-        <li>10:00 - Juan Pérez (Chequeo general)</li>
-        <li>11:30 - María López (Dermatología)</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Horario Disponible</h3>
-      <p>Hoy: 9:00 - 15:00</p>
-      <button class="btn-primary">Actualizar Horario</button>
-    </div>
-  </div>
-</section>
+	<main class="profesional-panel">
+		<h2
+			th:text="'Bienvenido, ' + (${profesional != null && profesional.usuario != null ? profesional.usuario.nombre : 'Profesional'})">
+		</h2>
+		<h3 th:text="'Especialidad: ' + (${profesional != null ? profesional.especialidad : 'No registrada'})"></h3>
 
-<footer>
-  <p>© 2025 Clínica Salud Viva</p>
-</footer>
+		<h2>Mis Citas Programadas</h2>
+
+		<table>
+			<thead>
+				<tr>
+					<th>Paciente</th>
+					<th>Servicio</th>
+					<th>Fecha y Hora</th>
+					<th>Estado</th>
+				</tr>
+			</thead>
+			<tbody>
+				<!-- Si hay citas -->
+				<tr th:each="cita : ${citas}">
+					<td th:text="${cita.usuario != null ? cita.usuario.nombre : 'Sin asignar'}">Paciente</td>
+					<td th:text="${cita.servicio != null ? cita.servicio.nombre : 'N/A'}">Servicio</td>
+					<td th:text="${#dates.format(cita.fechaHora, 'yyyy-MM-dd HH:mm')}">Fecha</td>
+					<td th:text="${cita.estado}">Estado</td>
+				</tr>
+
+				<!-- Si no hay citas -->
+				<tr th:if="${#lists.isEmpty(citas)}">
+					<td colspan="4">No tienes citas programadas.</td>
+				</tr>
+			</tbody>
+		</table>
+	</main>
+
+	<footer>
+		<p>© 2025 Clínica Salud Total - Panel Profesional</p>
+	</footer>
 </body>
+
 </html>

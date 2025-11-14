@@ -1,13 +1,10 @@
 package com.example.evaluacion.service;
 
-import java.util.List;
-import java.util.Optional;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import com.example.evaluacion.model.Servicio;
 import com.example.evaluacion.repository.IServicioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
 
 @Service
 public class ServicioServiceImplement implements IServicioService {
@@ -16,33 +13,23 @@ public class ServicioServiceImplement implements IServicioService {
 	private IServicioRepository servicioRepository;
 
 	@Override
-	public Servicio save(Servicio servicio) {
-		// TODO Auto-generated method stub
-		return servicioRepository.save(servicio);
+	public List<Servicio> listar() {
+		return servicioRepository.findAll();
 	}
 
 	@Override
-	public Optional<Servicio> get(Integer id) {
-		// TODO Auto-generated method stub
-		return servicioRepository.findById(id);
-	}
-
-	@Override
-	public void update(Servicio servicio) {
-		// TODO Auto-generated method stub
+	public void guardar(Servicio servicio) {
 		servicioRepository.save(servicio);
 	}
 
 	@Override
-	public void delete(Integer id) {
-		// TODO Auto-generated method stub
-		servicioRepository.deleteById(id);
+	public Servicio obtenerPorId(Integer id) {
+		return servicioRepository.findById(id).orElse(null);
 	}
 
 	@Override
-	public List<Servicio> findAll() {
-		// TODO Auto-generated method stub
-		return servicioRepository.findAll();
+	public void eliminar(Integer id) {
+		servicioRepository.deleteById(id);
 	}
-
+	
 }

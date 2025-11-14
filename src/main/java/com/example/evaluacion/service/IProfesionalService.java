@@ -1,20 +1,20 @@
 package com.example.evaluacion.service;
 
-import java.util.List;
-import java.util.Optional;
-
 import com.example.evaluacion.model.Profesional;
+import com.example.evaluacion.model.Usuario;
+
+import java.util.List;
 
 public interface IProfesionalService {
+	List<Profesional> listar();
 
-	List<Profesional> Profesionales();
+	void guardar(Profesional profesional);
 
-	Optional<Profesional> finById(Integer id);
+	Profesional obtenerPorId(Integer id);
 
-	Profesional save(Profesional profesional);
+	void eliminar(Integer id);
 
-	void delete(Integer id);
+	Profesional buscarPorUsuarioId(Usuario usuario);
 
-	List<Profesional> findByEspecialidad(String especialidad);
-
+	Profesional buscarPorUsuarioId(Integer idUsuario);
 }

@@ -1,26 +1,22 @@
 package com.example.evaluacion.service;
 
-import java.util.List;
-import java.util.Optional;
-
 import com.example.evaluacion.model.Usuario;
+import java.util.List;
 
 public interface IUsuarioService {
-	
-	public Usuario save(Usuario usuario);
+	List<Usuario> listar();
 
-	public Optional<Usuario> get(Integer id);
+	Usuario buscarPorId(Integer id);
 
-	public void update(Usuario usuario);
+	Usuario buscarPorEmail(String email);
 
-	public void delete(Integer id);
+	void guardar(Usuario usuario);
 
-	Optional<Usuario> findById(Integer id);
+	void eliminar(Integer id);
 
-	Usuario findByEmail(String email);
+	Usuario login(String email, String password);
 
-	List<Usuario> findAll();
+	Usuario registrarUsuario(Usuario usuario);
 
-	public void registrarUsuario(Usuario usuario);
-
+	Usuario obtenerPorId(Integer usuarioId);
 }

@@ -8,7 +8,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -26,8 +25,8 @@ public class Usuario {
 	@OneToMany(mappedBy = "usuario")
 	private List<Cita> citas;
 
-	@OneToOne(mappedBy = "usuario")
-	private Profesional profesional;
+	@OneToMany(mappedBy = "usuario")
+	private List<Profesional> profesionales;
 
 	public Usuario() {
 	}
@@ -98,12 +97,12 @@ public class Usuario {
 		this.citas = citas;
 	}
 
-	public Profesional getProfesional() {
-		return profesional;
+	public List<Profesional> getProfesionales() {
+		return profesionales;
 	}
 
-	public void setProfesional(Profesional profesional) {
-		this.profesional = profesional;
+	public void setProfesionales(List<Profesional> profesionales) {
+		this.profesionales = profesionales;
 	}
 
 	@Override

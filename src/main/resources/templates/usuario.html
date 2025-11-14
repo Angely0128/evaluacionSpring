@@ -4,83 +4,84 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Panel de Usuario - Clínica Salud Viva</title>
-	<link rel="stylesheet" th:href="@{/styles.css}">
+	<title>Acceder o Registrarse - Clínica Salud Total</title>
+	<link rel="stylesheet" href="/styles.css" th:href="@{/styles.css(v=${#dates.createNow().getTime()})}">
 </head>
 
 <body>
-	<header>
-		<div class="logo">Clínica Salud Viva</div>
+
+	<header class="navbar">
+		<div class="logo">Clínica Salud Total</div>
 		<nav>
-			<a th:href="@{/index}">Inicio</a>
-			<a th:href="@{/citas}">Sacar Cita</a>
-			<a th:if="${usuarioLogeado != null}" th:href="@{/logout}">Cerrar sesión</a>
+			<a th:href="@{/}">Inicio</a>
+			<a th:href="@{/login}">Acceder</a>
 		</nav>
 	</header>
 
-	
-	<section th:if="${usuarioLogeado == null}" class="form-container">
+	<main class="login-register-container">
+		<div class="form-box">
+			<div class="button-box">
+				<button class="toggle-btn active" id="loginBtn" onclick="showLogin()">Iniciar Sesión</button>
+				<button class="toggle-btn" id="registerBtn" onclick="showRegister()">Registrarse</button>
+			</div>
 
-		<div class="form-box" th:if="${modo == 'login'}">
-			<h2>Iniciar Sesión</h2>
-			<form th:action="@{/usuario/login}" method="post">
-				<label>Email</label>
-				<input type="email" name="email" placeholder="ejemplo@correo.com" required>
 
-				<label>Contraseña</label>
-				<input type="password" name="password" placeholder="********" required>
+			<form th:action="@{/usuario/acceder}" method="post" id="loginForm" class="input-group">
+				<h2>Iniciar Sesión</h2>
+				<p th:if="${param.error}" class="error-msg">Correo o contraseña incorrectos.</p>
 
-				<button type="submit" class="btn-primary">Entrar</button>
-				<p>¿No tienes cuenta?
-					<a th:href="@{/usuario?modo=registro}">Regístrate</a>
-				</p>
+				<label for="emailLogin">Correo electrónico:</label>
+				<input type="email" id="emailLogin" name="email" required>
+
+				<label for="passwordLogin">Contraseña:</label>
+				<input type="password" id="passwordLogin" name="password" required>
+
+				<button type="submit">Entrar</button>
+			</form>
+
+
+			<form th:action="@{/usuario/registrar}" method="post" id="registerForm" class="input-group hidden">
+				<h2>Registrarse</h2>
+
+				<p th:if="${mensaje}" th:text="${mensaje}" class="success-msg"></p>
+
+				<label for="nombre">Nombre completo:</label>
+				<input type="text" id="nombre" name="nombre" required>
+
+				<label for="emailReg">Correo electrónico:</label>
+				<input type="email" id="emailReg" name="email" required>
+
+				<label for="telefono">Teléfono:</label>
+				<input type="text" id="telefono" name="telefono" required>
+
+				<label for="passwordReg">Contraseña:</label>
+				<input type="password" id="passwordReg" name="password" required>
+
+				<button type="submit">Registrarse</button>
 			</form>
 		</div>
-
-		<div class="form-box" th:if="${modo == 'registro'}">
-			<h2>Registrarse</h2>
-			<form th:action="@{/usuario/registrar}" method="post" th:object="${usuario}">
-				<label>Nombre</label>
-				<input type="text" th:field="*{nombre}" placeholder="Tu nombre completo" required>
-
-				<label>Email</label>
-				<input type="email" th:field="*{email}" placeholder="ejemplo@correo.com" required>
-
-				<label>Teléfono</label>
-				<input type="text" th:field="*{telefono}" placeholder="999-999-999" required>
-
-				<label>Contraseña</label>
-				<input type="password" th:field="*{password}" placeholder="********" required>
-
-				<button type="submit" class="btn-primary">Crear Cuenta</button>
-				<p>¿Ya tienes cuenta? <a th:href="@{/usuario?modo=login}">Inicia Sesión</a></p>
-			</form>
-		</div>
-	</section>
-
-	<section th:if="${usuarioLogeado != null}" class="cita-container">
-		<h2>Agendar Cita</h2>
-		<form th:action="@{/citas/agendar}" method="post" th:object="${cita}">
-			<label>Fecha</label>
-			<input type="date" th:field="*{fecha}" required>
-
-			<label>Hora</label>
-			<input type="time" th:field="*{hora}" required>
-
-			<label>Especialidad</label>
-			<select th:field="*{especialidad}">
-				<option value="Medicina General">Medicina General</option>
-				<option value="Pediatría">Pediatría</option>
-				<option value="Odontología">Odontología</option>
-			</select>
-
-			<button type="submit" class="btn-primary">Confirmar Cita</button>
-		</form>
-	</section>
+	</main>
 
 	<footer>
-		<p>© 2025 Clínica Salud Viva — Todos los derechos reservados.</p>
+		<p>© 2025 Clínica Salud Total - Todos los derechos reservados</p>
 	</footer>
+
+	<script>
+		function showLogin() {
+			document.getElementById('loginForm').classList.remove('hidden');
+			document.getElementById('registerForm').classList.add('hidden');
+			document.getElementById('loginBtn').classList.add('active');
+			document.getElementById('registerBtn').classList.remove('active');
+		}
+
+		function showRegister() {
+			document.getElementById('registerForm').classList.remove('hidden');
+			document.getElementById('loginForm').classList.add('hidden');
+			document.getElementById('registerBtn').classList.add('active');
+			document.getElementById('loginBtn').classList.remove('active');
+		}
+	</script>
+
 </body>
 
 </html>

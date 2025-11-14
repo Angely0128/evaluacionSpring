@@ -9,12 +9,13 @@ import com.example.evaluacion.model.Cita;
 
 public interface ICitaRepository extends JpaRepository<Cita, Integer> {
 
-	List<Cita> findByUsuarioId(Integer usuarioId);
+	List<Cita> findByUsuario_Id(Integer usuarioId);
 
-	List<Cita> findByProfesionalId(Integer profesionalId);
+	List<Cita> findByProfesional_Id(Integer profesionalId);
 
 	List<Cita> findByFechaHoraBetween(Date inicio, Date fin);
 
 	List<Cita> findByEstado(String estado);
+	
 
 }

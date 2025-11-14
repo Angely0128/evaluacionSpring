@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.example.evaluacion.model.Cita;
+import com.example.evaluacion.model.Usuario;
 
 public interface ICitaService {
 	List<Cita> Citas();
@@ -25,7 +26,10 @@ public interface ICitaService {
 
 	List<Cita> findByRangoFechas(Date fechaInicio, Date fechaFin);
 
-	
+	List<Cita> listarPorProfesional(Integer idProfesional);
+
+	List<Cita> listarPorUsuario(Usuario u);
+
 
 	
 

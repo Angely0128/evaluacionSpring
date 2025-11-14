@@ -1,5 +1,7 @@
 package com.example.evaluacion.model;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Date;
 import java.util.List;
 
@@ -8,8 +10,10 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.Column;
 
 @Entity
 @Table(name = "profesional")
@@ -19,8 +23,16 @@ public class Profesional {
 	private Integer id;
 	private String especialidad;
 	private Date horariodisponible;
+	
+	// JSON que representa reglas de disponibilidad (franjas por día, excepciones, etc.)
+	@Column(columnDefinition = "TEXT")
+	private String disponibilidadJson;
+
+	// Marca de tiempo para cambios de disponibilidad o perfil
+	private Date ultimaActualizacion;
 
 	@ManyToOne
+	@JoinColumn(name = "usuario_id")
 	private Usuario usuario;
 
 	@OneToMany(mappedBy = "profesional")
@@ -63,6 +75,22 @@ public class Profesional {
 		this.horariodisponible = horariodisponible;
 	}
 
+	public String getDisponibilidadJson() {
+		return disponibilidadJson;
+	}
+
+	public void setDisponibilidadJson(String disponibilidadJson) {
+		this.disponibilidadJson = disponibilidadJson;
+	}
+
+	public Date getUltimaActualizacion() {
+		return ultimaActualizacion;
+	}
+
+	public void setUltimaActualizacion(Date ultimaActualizacion) {
+		this.ultimaActualizacion = ultimaActualizacion;
+	}
+
 	public Usuario getUsuario() {
 		return usuario;
 	}
@@ -82,7 +110,17 @@ public class Profesional {
 	@Override
 	public String toString() {
 		return "Profesional [id=" + id + ", especialidad=" + especialidad + ", horariodisponible=" + horariodisponible
-				+ "]";
+				+ ", ultimaActualizacion=" + ultimaActualizacion + "]";
+	}
+
+	public Integer getIdProfesional() {
+		return this.id;
+	}
+
+	public void setHorariodisponible(LocalDateTime localDateTime) {
+		if (localDateTime != null) {
+			this.horariodisponible = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+		}
 	}
 
 }

@@ -1,19 +1,14 @@
 package com.example.evaluacion.service;
 
-import java.util.List;
-import java.util.Optional;
-
 import com.example.evaluacion.model.Servicio;
+import java.util.List;
 
 public interface IServicioService {
-	public Servicio save(Servicio servicio);
+	List<Servicio> listar();
 
-	public Optional<Servicio> get(Integer id);
+	void guardar(Servicio servicio);
 
-	public void update(Servicio servicio);
+	Servicio obtenerPorId(Integer id);
 
-	public void delete(Integer id);
-
-	public List<Servicio> findAll();
-
+	void eliminar(Integer id);
 }

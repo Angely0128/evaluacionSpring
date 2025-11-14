@@ -1,7 +1,7 @@
 package com.example.evaluacion.service;
 
+import java.util.Date;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,54 +13,50 @@ import com.example.evaluacion.repository.IUsuarioRepository;
 public class UsuarioServiceImplement implements IUsuarioService {
 
 	@Autowired
-	private IUsuarioRepository usuariorepository;
+	private IUsuarioRepository usuarioRepository;
 
 	@Override
-	public Usuario save(Usuario usuario) {
-		// TODO Auto-generated method stub
-		return usuariorepository.save(usuario);
+	public Usuario registrarUsuario(Usuario usuario) {
+
+		if (usuarioRepository.findByEmail(usuario.getEmail()) != null) {
+			throw new RuntimeException("El correo ya está registrado.");
+		}
+		usuario.setFecharegistro(new Date());
+		return usuarioRepository.save(usuario);
 	}
 
 	@Override
-	public Optional<Usuario> get(Integer id) {
-		// TODO Auto-generated method stub
-		return Optional.empty();
+	public Usuario login(String email, String password) {
+		return usuarioRepository.findByEmailAndPassword(email, password);
 	}
 
 	@Override
-	public void update(Usuario usuario) {
-		// TODO Auto-generated method stub
-
+	public List<Usuario> listar() {
+		return usuarioRepository.findAll();
 	}
 
 	@Override
-	public void delete(Integer id) {
-		// TODO Auto-generated method stub
-
+	public Usuario buscarPorId(Integer id) {
+		return usuarioRepository.findById(id).orElse(null);
 	}
 
 	@Override
-	public Optional<Usuario> findById(Integer id) {
-		// TODO Auto-generated method stub
-		return usuariorepository.findById(id);
+	public Usuario buscarPorEmail(String email) {
+		return usuarioRepository.findByEmail(email);
 	}
 
 	@Override
-	public Usuario findByEmail(String email) {
-		// TODO Auto-generated method stub
-		return usuariorepository.findByEmail(email);
+	public void guardar(Usuario usuario) {
+		usuarioRepository.save(usuario);
 	}
 
 	@Override
-	public List<Usuario> findAll() {
-		// TODO Auto-generated method stub
-		return usuariorepository.findAll();
+	public void eliminar(Integer id) {
+		usuarioRepository.deleteById(id);
 	}
 
 	@Override
-	public void registrarUsuario(Usuario usuario) {
-		// TODO Auto-generated method stub
-
+	public Usuario obtenerPorId(Integer usuarioId) {
+		return usuarioRepository.findById(usuarioId).orElse(null);
 	}
-
 }
