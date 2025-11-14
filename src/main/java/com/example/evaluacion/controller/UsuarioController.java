@@ -1,31 +1,47 @@
 package com.example.evaluacion.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.evaluacion.model.Cita;
 import com.example.evaluacion.model.Usuario;
+import com.example.evaluacion.service.ICitaService;
+import com.example.evaluacion.service.IProfesionalService;
+import com.example.evaluacion.service.IServicioService;
+import com.example.evaluacion.service.IUsuarioService;
 
 @Controller
 @RequestMapping("/usuario")
 public class UsuarioController {
 
-	@GetMapping("/acceso")
-	public String mostrarLogin() {
-		return "acceso"; // nombre del HTML sin .html
+	@Autowired
+	private IUsuarioService usuarioService;
+
+	@Autowired
+	private IServicioService servicioService;
+
+	@Autowired
+	private IProfesionalService profesionalService;
+
+	@Autowired
+	private ICitaService citaService;
+
+	@GetMapping
+	public String login() {
+		return "usuario";
 	}
 
-	@PostMapping("/login")
-	public String procesarLogin(@RequestParam String correo, @RequestParam String clave, Model model) {
-		// Aquí puedes validar usuario y contraseña (más adelante lo conectamos al
-		// servicio)
-		// Si el login es correcto:
-		return "redirect:/citas/agendar"; // redirige al panel de citas
+	@PostMapping("/registrar")
+	public String registrarUsuario(@ModelAttribute Usuario usuario, Model model) {
+		usuarioService.registrarUsuario(usuario);
+		model.addAttribute("mensaje", "Registro exitoso, ahora puedes iniciar sesión.");
+		return "usuario";
 	}
 
-	@GetMapping("/registro")
-	public String mostrarRegistro(Model model) {
-		model.addAttribute("usuario", new Usuario());
-		return "registro"; // tu página de registro
+	@GetMapping("/panel")
+	public String panelUsuario(Model model) {
+		return "redirect:/usuario/citas";
 	}
 }
