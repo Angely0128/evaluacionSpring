@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Acceder o Registrarse - Clínica Salud Total</title>
+	<link rel="stylesheet" href="/styles.css" th:href="@{/styles.css(v=${#dates.createNow().getTime()})}">
+</head>
+
+<body>
+
+	<header class="navbar">
+		<div class="logo">Clínica Salud Total</div>
+		<nav>
+			<a th:href="@{/}">Inicio</a>
+			<a th:href="@{/login}">Acceder</a>
+		</nav>
+	</header>
+
+	<main class="login-register-container">
+		<div class="form-box">
+			<div class="button-box">
+				<button class="toggle-btn active" id="loginBtn" onclick="showLogin()">Iniciar Sesión</button>
+				<button class="toggle-btn" id="registerBtn" onclick="showRegister()">Registrarse</button>
+			</div>
+
+
+			<form th:action="@{/usuario/acceder}" method="post" id="loginForm" class="input-group">
+				<h2>Iniciar Sesión</h2>
+				<p th:if="${param.error}" class="error-msg">Correo o contraseña incorrectos.</p>
+
+				<label for="emailLogin">Correo electrónico:</label>
+				<input type="email" id="emailLogin" name="email" required>
+
+				<label for="passwordLogin">Contraseña:</label>
+				<input type="password" id="passwordLogin" name="password" required>
+
+				<button type="submit">Entrar</button>
+			</form>
+
+
+			<form th:action="@{/usuario/registrar}" method="post" id="registerForm" class="input-group hidden">
+				<h2>Registrarse</h2>
+
+				<p th:if="${mensaje}" th:text="${mensaje}" class="success-msg"></p>
+
+				<label for="nombre">Nombre completo:</label>
+				<input type="text" id="nombre" name="nombre" required>
+
+				<label for="emailReg">Correo electrónico:</label>
+				<input type="email" id="emailReg" name="email" required>
+
+				<label for="telefono">Teléfono:</label>
+				<input type="text" id="telefono" name="telefono" required>
+
+				<label for="passwordReg">Contraseña:</label>
+				<input type="password" id="passwordReg" name="password" required>
+
+				<button type="submit">Registrarse</button>
+			</form>
+		</div>
+	</main>
+
+	<footer>
+		<p>© 2025 Clínica Salud Total - Todos los derechos reservados</p>
+	</footer>
+
+	<script>
+		function showLogin() {
+			document.getElementById('loginForm').classList.remove('hidden');
+			document.getElementById('registerForm').classList.add('hidden');
+			document.getElementById('loginBtn').classList.add('active');
+			document.getElementById('registerBtn').classList.remove('active');
+		}
+
+		function showRegister() {
+			document.getElementById('registerForm').classList.remove('hidden');
+			document.getElementById('loginForm').classList.add('hidden');
+			document.getElementById('registerBtn').classList.add('active');
+			document.getElementById('loginBtn').classList.remove('active');
+		}
+	</script>
+
+</body>
+
+</html>

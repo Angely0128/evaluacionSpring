@@ -22,11 +22,18 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
+        // ADMIN fijo por ID 1
         if (usuario.getId() != null && usuario.getId() == 1) {
             return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"));
-        } else if (usuario.getId() != null && usuario.getId() == 2) {
+        }
+
+        // Profesionales: cualquier usuario con email @profesional.com
+        String email = usuario.getEmail() != null ? usuario.getEmail() : "";
+        if (email.toLowerCase().endsWith("@profesional.com")) {
             return List.of(new SimpleGrantedAuthority("ROLE_PROF"));
         }
+
+        // Resto: pacientes
         return List.of(new SimpleGrantedAuthority("ROLE_PACIENTE"));
     }
 
@@ -41,14 +48,22 @@ public class CustomUserDetails implements UserDetails {
     }
 
     @Override
-    public boolean isAccountNonExpired() { return true; }
+    public boolean isAccountNonExpired() {
+        return true;
+    }
 
     @Override
-    public boolean isAccountNonLocked() { return true; }
+    public boolean isAccountNonLocked() {
+        return true;
+    }
 
     @Override
-    public boolean isCredentialsNonExpired() { return true; }
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
 
     @Override
-    public boolean isEnabled() { return true; }
+    public boolean isEnabled() {
+        return true;
+    }
 }

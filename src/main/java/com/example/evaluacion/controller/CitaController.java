@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.evaluacion.model.Cita;
 import com.example.evaluacion.model.Profesional;
+import com.example.evaluacion.model.Servicio;
 import com.example.evaluacion.model.Usuario;
 import com.example.evaluacion.service.ICitaService;
 import com.example.evaluacion.service.IProfesionalService;
@@ -54,11 +55,6 @@ public class CitaController {
         Usuario usuario = usuarioService.buscarPorEmail(principal.getName());
         cita.setUsuario(usuario);
 
-        // Asignar profesional por defecto (usuario ID 2)
-        Usuario usuarioProfesional = usuarioService.buscarPorId(2);
-        Profesional profesional = profesionalService.buscarPorUsuarioId(usuarioProfesional);
-        cita.setProfesional(profesional);
-
         if (cita.getEstado() == null || cita.getEstado().isBlank()) {
             cita.setEstado("PROGRAMADA");
         }
@@ -71,7 +67,6 @@ public class CitaController {
     public String cancelarCita(@PathVariable Integer id, @RequestParam(name = "motivo", required = false) String motivo) {
         citaService.findById(id).ifPresent(c -> {
             c.setEstado("CANCELADA_PACIENTE");
-            c.setMotivoCancelacion(motivo);
             citaService.save(c);
         });
         return "redirect:/usuario/citas";

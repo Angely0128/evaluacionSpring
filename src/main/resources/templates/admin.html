@@ -72,32 +72,41 @@
 		<!-- ======== PROFESIONALES ======== -->
 		<section class="section-profesionales">
 			<h2>Gestión de Profesionales</h2>
+			<a th:href="@{/admin/profesional/nuevo}" class="btn btn-primary" style="margin-bottom:1rem; display:inline-block;">Registrar nuevo profesional</a>
 
-			<form th:action="@{/admin/profesional/guardar}" method="post" class="form-admin">
+			<div th:if="${mensajeProfesional}" class="alert-success">
+				<p th:text="${mensajeProfesional}"></p>
+			</div>
 
-				<input type="hidden" name="idProfesional" th:value="${profesional.idProfesional}">
+			<!-- Subformulario para registrar nuevo usuario + profesional -->
+			<div th:if="${mostrarFormularioNuevoProfesional}">
+				<h3>Registrar nuevo profesional (crear usuario)</h3>
+				<form th:action="@{/admin/profesional/crear}" th:object="${nuevoUsuario}" method="post" class="form-admin">
+					<label>Nombre:</label>
+					<input type="text" th:field="*{nombre}" placeholder="Nombre completo" required>
 
-				<label>Especialidad:</label>
-				<input type="text" name="especialidad" th:value="${profesional.especialidad}" required>
+					<label>Email (terminado en @profesional.com):</label>
+					<input type="email" th:field="*{email}" placeholder="correo@profesional.com" required>
 
-				<label>Horario Disponible:</label>
-				<input type="datetime-local"
-					th:value="${profesional.horariodisponible != null ? #dates.format(profesional.horariodisponible, 'yyyy-MM-dd''T''HH:mm') : ''}"
-					name="horariodisponible">
+					<label>Teléfono:</label>
+					<input type="text" th:field="*{telefono}" placeholder="Teléfono" required>
 
+					<label>Contraseña:</label>
+					<input type="password" th:field="*{password}" placeholder="Contraseña" required>
 
-				<label>Usuario Asignado:</label>
-				<select name="usuarioId" required>
-					<option value="">Seleccione un usuario</option>
-					<option th:each="user : ${usuarios}" th:value="${user.id}"
-						th:text="${user.nombre + ' (' + user.email + ')'}"
-						th:selected="${profesional.usuario != null and profesional.usuario.id == user.id}">
-					</option>
-				</select>
+					<hr>
 
-				<button type="submit" class="btn btn-success">Guardar Profesional</button>
-			</form>
+					<label>Especialidad:</label>
+					<input type="text" name="especialidad" placeholder="Especialidad" required>
 
+					<label>Horario Disponible:</label>
+					<input type="datetime-local" name="horariodisponible">
+
+					<button type="submit" class="btn btn-success">Crear profesional</button>
+				</form>
+			</div>
+
+			
 			<table>
 				<thead>
 					<tr>
@@ -124,10 +133,59 @@
 				</tbody>
 			</table>
 		</section>
+
+		<hr>
+
+		<!-- ======== CITAS (ADMIN) ======== -->
+		<section class="section-citas">
+			<h2>Listado de Citas</h2>
+			<div th:if="${mensajeCita}" class="alert-success">
+				<p th:text="${mensajeCita}"></p>
+			</div>
+
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Paciente</th>
+						<th>Profesional</th>
+						<th>Servicio</th>
+						<th>Fecha y Hora</th>
+						<th>Estado</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="cita : ${citas}">
+						<td th:text="${cita.id}"></td>
+						<td th:text="${cita.usuario != null ? cita.usuario.nombre : 'N/A'}"></td>
+						<td>
+							<form th:action="@{/admin/cita/asignar-profesional}" method="post" style="display:flex; gap:0.5rem; align-items:center;">
+								<input type="hidden" name="citaId" th:value="${cita.id}">
+								<select name="profesionalId" required>
+									<option value="">Seleccione profesional</option>
+									<option th:each="prof : ${profesionales}" th:value="${prof.id}"
+										th:text="${prof.usuario != null ? prof.usuario.nombre + ' (' + prof.especialidad + ')' : 'Sin usuario'}"
+										th:selected="${cita.profesional != null and cita.profesional.id == prof.id}">
+									</option>
+								</select>
+								<button type="submit" class="btn btn-success">Asignar</button>
+							</form>
+						</td>
+
+						<td th:text="${cita.servicio != null ? cita.servicio.nombre : 'N/A'}"></td>
+						<td th:text="${#dates.format(cita.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+						<td th:text="${cita.estado}"></td>
+					</tr>
+					<tr th:if="${#lists.isEmpty(citas)}">
+						<td colspan="6">No hay citas registradas.</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
 	</main>
 
 	<footer>
-		<p>© 2025 Clínica Salud Total - Panel de Administración</p>
+		<p> 2025 Clínica Salud Total - Panel de Administración</p>
 	</footer>
 </body>
 

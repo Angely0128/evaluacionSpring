@@ -17,12 +17,21 @@ public class LoginSuccessHandler implements AuthenticationSuccessHandler {
                                         Authentication authentication) throws IOException, ServletException {
         CustomUserDetails user = (CustomUserDetails) authentication.getPrincipal();
         Integer id = user.getId();
+        String email = user.getUsername() != null ? user.getUsername() : "";
+
+        // Admin fijo: ID 1
         if (id != null && id == 1) {
             response.sendRedirect("/admin");
-        } else if (id != null && id == 2) {
-            response.sendRedirect("/profesional/panel");
-        } else {
-            response.sendRedirect("/usuario/citas");
+            return;
         }
+
+        // Profesionales: emails @profesional.com
+        if (email.toLowerCase().endsWith("@profesional.com")) {
+            response.sendRedirect("/profesional/panel");
+            return;
+        }
+
+        // Resto: pacientes
+        response.sendRedirect("/usuario/citas");
     }
 }

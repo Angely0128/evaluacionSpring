@@ -17,4 +17,6 @@ public interface IProfesionalService {
 	Profesional buscarPorUsuarioId(Usuario usuario);
 
 	Profesional buscarPorUsuarioId(Integer idUsuario);
+
+	List<Profesional> buscarPorEspecialidad(String especialidad);
 }

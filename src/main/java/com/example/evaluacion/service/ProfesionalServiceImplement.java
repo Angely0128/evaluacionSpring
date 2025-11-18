@@ -70,4 +70,12 @@ public class ProfesionalServiceImplement implements IProfesionalService {
 		}
 		return null;
 	}
+
+	@Override
+	public List<Profesional> buscarPorEspecialidad(String especialidad) {
+		if (especialidad == null || especialidad.isBlank()) {
+			return List.of();
+		}
+		return profesionalRepository.findByEspecialidadIgnoreCase(especialidad);
+	}
 }

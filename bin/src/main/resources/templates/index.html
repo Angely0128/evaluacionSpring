@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Clínica Salud Total</title>
+	<link rel="stylesheet" href="/styles.css" th:href="@{/styles.css(v=${#dates.createNow().getTime()})}">
+</head>
+
+<body>
+
+	<!-- NAVBAR -->
+	<header class="navbar">
+		<div class="logo">Clínica Salud Total</div>
+		<nav>
+			<a th:href="@{/index}" class="active">Inicio</a>
+			<a th:href="@{/usuario}">Acceder / Registrarse</a>
+		</nav>
+	</header>
+
+	<!-- HERO -->
+	<section class="hero">
+		<div class="hero-content">
+			<h1>Tu salud es nuestra prioridad</h1>
+			<p>Atención médica de calidad con profesionales altamente calificados.</p>
+			<a th:href="@{/usuario}" class="btn-primary">Agendar Cita</a>
+		</div>
+	</section>
+
+	<!-- SERVICIOS -->
+	<main class="main-content">
+		<h2>Nuestros Servicios</h2>
+		<div class="services-container">
+
+			<!-- Iterar servicios desde la base de datos -->
+			<div class="service-card" th:each="serv : ${servicios}">
+				<img src="https://cdn-icons-png.flaticon.com/512/3209/3209992.png" alt="Servicio">
+				<h3 th:text="${serv.nombre}">Nombre del Servicio</h3>
+				<p>Atención profesional y de calidad para todos nuestros pacientes.</p>
+				<p><strong th:text="'Precio: $' + ${serv.precio}"></strong></p>
+				<button><a th:href="@{/usuario}">Agendar cita</a></button>
+			</div>
+
+		</div>
+	</main>
+
+	<!-- CONTACTO -->
+	<section class="contact-section">
+		<h2>Contáctanos</h2>
+		<p>📍 Calle 123 #45-67, Bogotá, Colombia</p>
+		<p>📞 (1) 234 5678 | ✉️ contacto@clinicasaludtotal.com</p>
+		<a th:href="@{/usuario}" class="btn-secondary">Habla con un profesional</a>
+	</section>
+
+	<footer>
+		<p>© 2025 Clínica Salud Total - Todos los derechos reservados</p>
+	</footer>
+</body>
+
+</html>

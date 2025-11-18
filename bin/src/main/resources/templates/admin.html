@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Panel de Administrador</title>
+	<link rel="stylesheet" href="/styles.css" th:href="@{/styles.css(v=${#dates.createNow().getTime()})}">
+</head>
+
+<body>
+	<header class="navbar">
+		<div class="logo">Panel Administrador</div>
+		<nav>
+			<a th:href="@{/index}">Inicio</a>
+			<a th:href="@{/logout}">Cerrar Sesión</a>
+		</nav>
+	</header>
+
+	<main class="admin-panel">
+
+		<!-- ======== SERVICIOS ======== -->
+		<section class="section-servicios">
+			<h2>Gestión de Servicios</h2>
+
+			<form th:action="@{/admin/servicio/guardar}" th:object="${servicio}" method="post" class="form-admin">
+				<input type="hidden" th:field="*{id}">
+				<label>Nombre:</label>
+				<input type="text" th:field="*{nombre}" placeholder="Nombre del servicio" required>
+
+				<label>Descripción:</label>
+				<input type="text" th:field="*{descripcion}" placeholder="Descripción del servicio">
+
+				<label>Duración:</label>
+				<input type="text" th:field="*{duracion}" placeholder="Duración (ej: 1 hora)">
+
+				<label>Precio:</label>
+				<input type="number" th:field="*{precio}" placeholder="Precio" step="0.01" required>
+
+				<button type="submit">Guardar Servicio</button>
+			</form>
+
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Nombre</th>
+						<th>Descripción</th>
+						<th>Duración</th>
+						<th>Precio</th>
+						<th>Acciones</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="serv : ${servicios}">
+						<td th:text="${serv.id}"></td>
+						<td th:text="${serv.nombre}"></td>
+						<td th:text="${serv.descripcion}"></td>
+						<td th:text="${serv.duracion}"></td>
+						<td th:text="${'$' + serv.precio}"></td>
+						<td>
+							<a th:href="@{'/admin/servicio/editar/' + ${serv.id}}" class="btn-edit">Editar</a>
+							<a th:href="@{'/admin/servicio/eliminar/' + ${serv.id}}" class="btn-delete">Eliminar</a>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<hr>
+
+		<!-- ======== PROFESIONALES ======== -->
+		<section class="section-profesionales">
+			<h2>Gestión de Profesionales</h2>
+
+			<form th:action="@{/admin/profesional/guardar}" method="post" class="form-admin">
+
+				<input type="hidden" name="idProfesional" th:value="${profesional.idProfesional}">
+
+				<label>Especialidad:</label>
+				<input type="text" name="especialidad" th:value="${profesional.especialidad}" required>
+
+				<label>Horario Disponible:</label>
+				<input type="datetime-local"
+					th:value="${profesional.horariodisponible != null ? #dates.format(profesional.horariodisponible, 'yyyy-MM-dd''T''HH:mm') : ''}"
+					name="horariodisponible">
+
+
+				<label>Usuario Asignado:</label>
+				<select name="usuarioId" required>
+					<option value="">Seleccione un usuario</option>
+					<option th:each="user : ${usuarios}" th:value="${user.id}"
+						th:text="${user.nombre + ' (' + user.email + ')'}"
+						th:selected="${profesional.usuario != null and profesional.usuario.id == user.id}">
+					</option>
+				</select>
+
+				<button type="submit" class="btn btn-success">Guardar Profesional</button>
+			</form>
+
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Especialidad</th>
+						<th>Horario Disponible</th>
+						<th>Usuario Asignado</th>
+						<th>Acciones</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="prof : ${profesionales}">
+						<td th:text="${prof.id}"></td>
+						<td th:text="${prof.especialidad}"></td>
+						<td th:text="${#dates.format(prof.horariodisponible, 'dd/MM/yyyy HH:mm')}"></td>
+						<td
+							th:text="${prof.usuario != null ? prof.usuario.nombre + ' (' + prof.usuario.email + ')' : 'Sin usuario'}">
+						</td>
+						<td>
+							<a th:href="@{'/admin/profesional/editar/' + ${prof.id}}" class="btn-edit">Editar</a>
+							<a th:href="@{'/admin/profesional/eliminar/' + ${prof.id}}" class="btn-delete">Eliminar</a>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+	</main>
+
+	<footer>
+		<p>© 2025 Clínica Salud Total - Panel de Administración</p>
+	</footer>
+</body>
+
+</html>

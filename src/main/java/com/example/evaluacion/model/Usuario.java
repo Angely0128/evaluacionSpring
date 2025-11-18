@@ -3,6 +3,7 @@ package com.example.evaluacion.model;
 import java.util.Date;
 import java.util.List;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,6 +21,7 @@ public class Usuario {
 	private String email;
 	private String telefono;
 	private String password;
+	@Column(name = "fecha_registro")
 	private Date fecharegistro;
 
 	@OneToMany(mappedBy = "usuario")
