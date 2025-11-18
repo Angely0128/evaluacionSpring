@@ -1,103 +1,186 @@
 body {
-  font-family: Arial, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   margin: 0;
-  background-color: #f5f5f5;
+  background: linear-gradient(135deg, #f5fbff 0%, #eef5ff 40%, #ffffff 100%);
+  color: #1f2933;
+  line-height: 1.5;
 }
 
 .navbar {
-  background-color: #0066cc;
-  color: white;
+  background: linear-gradient(90deg, #0066cc, #00a6fb);
+  color: #ffffff;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar .logo {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .navbar a {
-  color: white;
+  color: #ffffff;
   text-decoration: none;
-  margin-left: 1rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.navbar a:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.navbar a.active {
+  background-color: rgba(255, 255, 255, 0.22);
+  font-weight: 600;
 }
 
 .main-content {
+  max-width: 1100px;
+  margin: 0 auto;
   text-align: center;
-  padding: 2rem;
+  padding: 3rem 1.5rem;
+}
+
+.main-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #034078;
 }
 
 .services-container {
   display: flex;
   justify-content: center;
-  gap: 1rem;
+  gap: 1.5rem;
   flex-wrap: wrap;
 }
 
 .service-card {
-  background: white;
-  padding: 1rem;
-  width: 250px;
-  border-radius: 10px;
-  box-shadow: 0 0 5px #ccc;
+  background: #ffffff;
+  padding: 1.5rem;
+  width: 260px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e1efff;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgba(15, 23, 42, 0.16);
+  border-color: #90cdf4;
+}
+
+.service-card h3 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.1rem;
+  color: #023e8a;
+}
+
+.service-card p {
+  margin: 0.1rem 0;
+  font-size: 0.92rem;
 }
 
 button {
   background-color: #0066cc;
-  color: white;
+  color: #ffffff;
   border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 5px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
   cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 10px rgba(0, 102, 204, 0.35);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background-color: #0052a3;
+  box-shadow: 0 6px 14px rgba(0, 82, 163, 0.4);
+  transform: translateY(-1px);
 }
 
 button a {
-  color: white;
+  color: #ffffff;
   text-decoration: none;
 }
 
 footer {
-  background-color: #0066cc;
-  color: white;
+  background-color: #012a4a;
+  color: #e2f3ff;
   text-align: center;
-  padding: 1rem;
-  margin-top: 2rem;
+  padding: 1.2rem 1rem;
+  margin-top: 3rem;
+  font-size: 0.9rem;
 }
 
 /* LOGIN Y REGISTRO */
+
 .login-register-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 90vh;
-  background-color: #f5f5f5;
+  min-height: calc(100vh - 140px);
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, rgba(0, 166, 251, 0.08), rgba(0, 102, 204, 0.08));
 }
 
 .form-box {
-  width: 350px;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 0 10px #ccc;
-  padding: 2rem;
+  width: 360px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.16);
+  padding: 2.2rem 2rem;
   text-align: center;
+  border: 1px solid #e0ecff;
 }
 
 .button-box {
   display: flex;
   justify-content: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  background-color: #edf2ff;
+  border-radius: 999px;
+  padding: 0.2rem;
 }
 
 .toggle-btn {
   flex: 1;
-  padding: 10px;
+  padding: 0.55rem 0.75rem;
   cursor: pointer;
-  background: #ccc;
+  background: transparent;
   border: none;
-  font-weight: bold;
-  transition: 0.3s;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #5b6b8c;
+  border-radius: 999px;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.2s ease;
 }
 
 .toggle-btn.active {
   background: #0066cc;
-  color: white;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(0, 102, 204, 0.4);
 }
 
 .input-group {
@@ -110,55 +193,149 @@ footer {
   display: none;
 }
 
+.input-group h2 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  text-align: center;
+  color: #023047;
+}
+
 .input-group label {
   margin-top: 10px;
-  font-weight: bold;
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .input-group input {
-  padding: 8px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5f5;
+  font-size: 0.95rem;
+  margin-top: 4px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #0066cc;
+  box-shadow: 0 0 0 1px rgba(0, 102, 204, 0.15);
 }
 
 .input-group button {
   margin-top: 15px;
   background: #0066cc;
-  color: white;
+  color: #ffffff;
   border: none;
-  padding: 10px;
-  border-radius: 5px;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
   cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 102, 204, 0.35);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
+}
+
+.input-group button:hover {
+  background-color: #0052a3;
+  box-shadow: 0 12px 30px rgba(0, 82, 163, 0.45);
+  transform: translateY(-1px);
 }
 
 /* ADMIN Y PROFESIONAL */
-.admin-panel, .profesional-panel {
-  padding: 2rem;
+.admin-panel,
+.profesional-panel {
+  max-width: 1150px;
+  margin: 2.5rem auto;
+  padding: 2rem 1.5rem 3rem;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+  border: 1px solid #e0ecff;
+}
+
+.admin-panel h2,
+.profesional-panel h2,
+.profesional-panel h3 {
+  color: #034078;
+}
+
+.section-servicios,
+.section-profesionales,
+.section-citas {
+  margin-bottom: 2.5rem;
+}
+
+.form-admin {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem 1.25rem;
+  padding: 1.2rem 1rem;
+  background-color: #f7fbff;
+  border-radius: 12px;
+  border: 1px solid #d4e6ff;
+  margin-bottom: 1.5rem;
+}
+
+.form-admin label {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.form-admin input,
+.form-admin select {
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5f5;
+  font-size: 0.92rem;
+}
+
+.form-admin button {
+  justify-self: flex-start;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 1rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
 }
 
-th, td {
-  padding: 10px;
-  border: 1px solid #ddd;
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
   text-align: center;
+  font-size: 0.9rem;
+}
+
+th {
+  background-color: #f1f5ff;
+  color: #1f2933;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9fbff;
+}
+
+tbody tr:hover {
+  background-color: #eaf3ff;
 }
 
 .agendar-container {
-  width: 350px;
+  width: 380px;
   margin: 4rem auto;
-  background: white;
+  background: #ffffff;
   padding: 2rem;
-  border-radius: 10px;
-  box-shadow: 0 0 10px #ccc;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+  border: 1px solid #e0ecff;
 }
 /* HERO SECTION */
 .hero {
-  background: url('https://images.unsplash.com/photo-1580281657527-47d8b1b7ed2b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  background: url('https://img.freepik.com/vector-premium/diseno-fondo-concepto-innovacion-patrones-medicos-atencion-salud-hexagonos-geometricos-abstractos-forma-fondo-medicina-ciencia-ilustracion-vectorial_230610-1497.jpg?w=1480') center/cover no-repeat;
   height: 70vh;
   display: flex;
   justify-content: center;
@@ -194,18 +371,87 @@ th, td {
   margin-bottom: 1.5rem;
 }
 
-.btn-primary {
-  background-color: #00aaff;
-  color: white;
-  padding: 0.8rem 1.5rem;
-  border-radius: 5px;
+/* BOTONES GENERALES Y DE ACCIÓN */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
   text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s;
+  gap: 0.25rem;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease, color 0.18s ease;
 }
 
-.btn-primary:hover {
-  background-color: #007acc;
+.btn-primary,
+.btn-success {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-decoration: none;
+  gap: 0.25rem;
+  color: #ffffff;
+  background-color: #0066cc;
+  box-shadow: 0 6px 16px rgba(0, 102, 204, 0.4);
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+  background-color: #0052a3;
+  box-shadow: 0 8px 20px rgba(0, 82, 163, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-success {
+  background-color: #059669;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.45);
+}
+
+.btn-success:hover {
+  background-color: #047857;
+  box-shadow: 0 8px 22px rgba(4, 120, 87, 0.55);
+}
+
+.btn-edit {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
+}
+
+.btn-edit:hover {
+  background-color: #1d4ed8;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-delete {
+  background-color: #dc2626;
+  color: #ffffff;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.45);
+}
+
+.btn-delete:hover {
+  background-color: #b91c1c;
+  box-shadow: 0 6px 16px rgba(185, 28, 28, 0.55);
+  transform: translateY(-1px);
 }
 
 /* CONTACT SECTION */
